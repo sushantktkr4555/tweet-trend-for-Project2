@@ -83,7 +83,7 @@ pipeline {
             steps {
                 echo "Helm deploying"
                 sh '''
-                helm install KATKAR srk-0.1.0.tgz
+                helm install katkar srk-0.1.0.tgz
                 '''
            }
          }
