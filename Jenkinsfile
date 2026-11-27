@@ -68,17 +68,25 @@ pipeline {
             }
         }
 
-        stage('deploy'){
-            steps {
-                script{
-                    sh """
-                    chmod 777 deploy.sh
-                    ./deploy.sh
-                    """
-                }
-            }
-        }
+        // stage('deploy'){
+        //     steps {
+        //         script{
+        //             sh """
+        //             chmod 777 deploy.sh
+        //             ./deploy.sh
+        //             """
+        //         }
+        //     }
+        // }
         
+         stage('Deploy using Helm') {
+            steps {
+                echo "Helm deploying"
+                sh '''
+                helm install srk-0.1.0.tgz
+                '''
+           }
+         }
     
 
 
